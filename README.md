@@ -16,9 +16,11 @@ You arrive at Narita Airport with a Hack Club Taiyaki PCB and only a short time 
 
 ## Play
 
-Open `The Shinkansen Trail.html` in a modern desktop or mobile browser. No build step or server is required.
+ - To use the GitHub pages. Go to `https://dakiddo-eri.github.io/The-Shinkansen-Trail/`
 
-To use a local server:
+ - To use the downloaded file, open `The Shinkansen Trail.html` in a modern desktop or mobile browser. No build step or server is required.
+
+ - To use a local server:
 
 ```powershell
 python -m http.server 8000
@@ -43,3 +45,12 @@ The game can be opened in Twine by importing or opening the HTML and resaving it
 
 ## Disclaimer
 All JavaScript is made by AI becuase I don't know JavaScript, hehehe....
+
+## Cool pictures
+![alt text](<Screenshot 2026-11-30 203117.png>)
+
+![alt text](<Screenshot 2026-12-01 055353.png>) 
+
+![alt text](<Screenshot 2026-12-01 055404.png>) 
+
+![alt text](<Screenshot 2026-12-01 055413.png>)
