@@ -329,6 +329,20 @@ window.playChime = function (freq1, freq2, duration) {
   } catch (e) {}
 };
 
+window.memorize = function (key, value) {
+  try {
+    window.localStorage.setItem("shinkansen_" + key, value ? "true" : "false");
+  } catch (e) {}
+};
+
+window.recall = function (key) {
+  try {
+    return window.localStorage.getItem("shinkansen_" + key) === "true";
+  } catch (e) {
+    return false;
+  }
+};
+
 $(document).on("click", "a, button", function () {
   window.playChime(520, 660, 0.09);
 });
@@ -360,7 +374,7 @@ If your Battery hits 0%, you will get hopelessly lost without Google Maps, your 
 Before boarding the train into Tokyo, you spot the glowing blue sign of an airport Lawson Konbini nearby.
 
 [[Stop at the Lawson Konbini to buy supplies-&gt;Narita Konbini]]
-[[Skip the shop and sprint straight for the Narita Express-&gt;Chapter 1 - Shinjuku]]</tw-passagedata><tw-passagedata pid="2" name="StoryInit" tags="" position="400,150" size="100,100">&lt;&lt;set $yen = 45000&gt;&gt;
+[[Skip the shop and sprint straight for the Narita Express-&gt;Chapter 1 - Shinjuku]]</tw-passagedata><tw-passagedata pid="2" name="StoryInit" tags="" position="400,150" size="100,100">&lt;&lt;set $yen = 15000&gt;&gt;
 &lt;&lt;set $stamina = 100&gt;&gt;
 &lt;&lt;set $battery = 100&gt;&gt;
 &lt;&lt;set $km_left = 500&gt;&gt;
@@ -488,7 +502,13 @@ Towering anime billboards reflect in the puddle while arcade chiptunes drift out
 [[🍜 Duck into a steaming red-lantern Ramen Stall (-¥1,200, +35 Stamina)-&gt;Akihabara Ramen]]
 [[🎰 Spin a mystery Gachapon Capsule Machine (-¥500, Random Prize!)-&gt;Akihabara Gacha]]
 [[🔌 Browse Radio Kaikan for a spare battery pack (-¥2,000, +%50 Battery)-&gt;Akihabara Tech]]
-[[Wait quietly under the station awning (Free, -10 Stamina)-&gt;Tokyo Ticket Gate]]</tw-passagedata><tw-passagedata pid="11" name="Akihabara Ramen" tags="" position="900,350" size="100,100">! 🍜 TONKOTSU UNDER THE LANTERNS
+[[Wait quietly under the station awning (Free, -10 Stamina)-&gt;Akihabara Wait]]</tw-passagedata><tw-passagedata pid="29" name="Akihabara Wait" tags="" position="825,325" size="100,100">&lt;&lt;set $stamina -= 10&gt;&gt;
+&lt;&lt;if $stamina &lt;= 0&gt;&gt;
+You rest under the awning, but exhaustion wins. [[Collapse beside the station...-&gt;Game Over]]
+&lt;&lt;else&gt;&gt;
+You rest quietly until the typhoon clears. [[Board the Nozomi Shinkansen-&gt;Tokyo Ticket Gate]]
+&lt;&lt;/if&gt;&gt;
+</tw-passagedata><tw-passagedata pid="11" name="Akihabara Ramen" tags="" position="900,350" size="100,100">! 🍜 TONKOTSU UNDER THE LANTERNS
 
 &lt;&lt;if $yen &gt;= 1200&gt;&gt;
 &lt;&lt;set $yen -= 1200&gt;&gt;
@@ -525,8 +545,7 @@ You drop a ¥500 coin into the slot and crank the dial. *Clunk!* A  plastic caps
 [[Head back to the Shinkansen platform-&gt;Tokyo Ticket Gate]] 
 &lt;&lt;if _prize is &quot;plush&quot;&gt;&gt;
 &lt;&lt;run memorize(&quot;stamp_gacha&quot;, true)&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="13" name="Akihabara Tech" tags="" position="900,400" size="100,100">! 🔌 RADIO KAIKAN JUNK ALLEY
-&lt;&lt;else&gt;&gt;
+&lt;&lt;/if&gt;&gt;&lt;&lt;else&gt;&gt;
 You don&#39;t have ¥500 for the gachapon. You leave the machine alone and return to the platform.&lt;br&gt;&lt;br&gt;
 [[Head back to the Shinkansen platform-&gt;Tokyo Ticket Gate]]
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="13" name="Akihabara Tech" tags="" position="900,400" size="100,100">! 🔌 RADIO KAIKAN JUNK ALLEY
@@ -551,11 +570,18 @@ You don&#39;t have enough Yen for the battery pack... the shopkeeper gives you a
 
 The Nozomi Shinkansen bursts out of the Tokyo tunnels at 300 km/h. Through the window, the moonlit silhouette of Mount Fuji rises above a sea of silver clouds.&lt;br&gt;&lt;br&gt;
 
+&lt;&lt;if $stamina &lt;= 0&gt;&gt;
+You collapse in the train aisle as Mount Fuji passes by... [[Continue-&gt;Game Over]]
+&lt;&lt;elseif $battery &lt;= 0&gt;&gt;
+Your Wi-Fi dies completely in the mountain tunnel... [[Continue-&gt;Game Over]]
+&lt;&lt;else&gt;&gt;
 Suddenly, a service cart chimes down the aisle while the train enters a long mountain tunnel-your Wi-Fi router starts blinking red!&lt;br&gt;&lt;br&gt;
 
 [[🍱 Buy a warm Taiyaki &amp; Katsu Bento from the cart (-¥1,400, +30 Stamina)-&gt;Fuji Bento]]
 [[💻 Talk to the slepy indie game dev sitting right next to you-&gt;Fuji Hacker]]
-[[😴 Try to power-nap until Nagoya (-10% Battery, +25 Stamina)-&gt;Fuji Nap]]</tw-passagedata><tw-passagedata pid="15" name="Fuji Bento" tags="" position="1025,600" size="100,100">! 🍱 EKIBEN AT 300 KM/H
+[[😴 Try to power-nap until Nagoya (-10% Battery, +25 Stamina)-&gt;Fuji Nap]]
+&lt;&lt;/if&gt;&gt;
+</tw-passagedata><tw-passagedata pid="15" name="Fuji Bento" tags="" position="1025,600" size="100,100">! 🍱 EKIBEN AT 300 KM/H
 
 &lt;&lt;if $yen &gt;= 1400&gt;&gt;
 &lt;&lt;set $yen -= 1400&gt;&gt;
@@ -599,9 +625,9 @@ The rhythmic hum of the bullet train knocks you right out. You wake up felling r
 ⚡ Your Wi-Fi hit 0%, so you plugged in your Power Bank (+60% Battery)!&lt;br&gt;&lt;br&gt;
 &lt;&lt;elseif $battery &lt;= 0&gt;&gt;
 [[Your Wi-Fi died completely and you missed your stop...-&gt;Game Over]] 
-&lt;&lt;/if&gt;&gt;
-
+&lt;&lt;else&gt;&gt;
 [[Step off at Nagoya Junction-&gt;Chapter 4 - Nagoya Junction]] 
+&lt;&lt;/if&gt;&gt;
 </tw-passagedata><tw-passagedata pid="18" name="Chapter 4 - Nagoya Junction" tags="" position="1300,575" size="100,100">! 🚄 CHAPTER 4: NAGOYA EXPRESS TRANSFER
 
 &lt;&lt;set $km_left -= 80&gt;&gt;
@@ -672,7 +698,10 @@ Your portable Wi-Fi is down to $battery% and your stamina is at $stamina%. How d
 [[🚕 Flag down a black and gold midnight taxi (-¥6,000)-&gt;Final Taxi]]
 &lt;&lt;/if&gt;&gt;
 
-[[🚶‍♂️ Walk along the moonlit river path into Osaka at dawn-&gt;Chapter 6 - Osaka Dotonbori Grill]]
+[[🚶‍♂️ Walk along the moonlit river path into Osaka at dawn-&gt;Kyoto River Walk]]
+</tw-passagedata><tw-passagedata pid="31" name="Kyoto River Walk" tags="" position="1500,450" size="100,100">&lt;&lt;run memorize(&quot;stamp_sunrise&quot;, true)&gt;&gt;
+You follow the moonlit river path toward Osaka at dawn.&lt;br&gt;&lt;br&gt;
+[[Continue toward Dotonbori-&gt;Chapter 6 - Osaka Dotonbori Grill]]
 </tw-passagedata><tw-passagedata pid="27" name="Final Sprint" tags="" position="1500,500" size="100,100">&lt;&lt;set $stamina -= 30&gt;&gt;
 &lt;&lt;if $stamina &lt;= 0&gt;&gt;
 [[Collapse during the final sprint...-&gt;Game Over]]
@@ -709,7 +738,7 @@ You arrive at the towering Tokaido Shinkansen ticket machines. The departure boa
 You check your wallet: ¥$yen.&lt;br&gt;&lt;br&gt;
 
 &lt;&lt;if $yen &gt;= 11500&gt;&gt;
-[[🚅 Buy the Nozomi Shinkansen Ticket (-¥11,500)-&gt;Chapter 3 - Fuji Express]] 
+[[🚅 Buy the Nozomi Shinkansen Ticket (-¥11,500)-&gt;Buy Nozomi Ticket]] 
 &lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if $yen &gt;= 4500&gt;&gt;
@@ -717,6 +746,9 @@ You check your wallet: ¥$yen.&lt;br&gt;&lt;br&gt;
 &lt;&lt;/if&gt;&gt;
 
 [[🧹 Work a quick 1-hour dishwashing shift at a station curry shop (+¥3,500, -20 Stamina)-&gt;Curry Shift]]
+</tw-passagedata><tw-passagedata pid="30" name="Buy Nozomi Ticket" tags="" position="650,500" size="100,100">&lt;&lt;set $yen -= 11500&gt;&gt;
+You present your Suica, pay ¥11,500, and board the Nozomi before the doors close.&lt;br&gt;&lt;br&gt;
+[[Ride toward Mount Fuji-&gt;Chapter 3 - Fuji Express]]
 </tw-passagedata><tw-passagedata pid="23" name="Highway Bus Chapter" tags="" position="725,475" size="100,100">!🚌 MIDNIGHT HIIGHWAY BUS
 
 &lt;&lt;set $yen -= 4500&gt;&gt;
@@ -764,7 +796,11 @@ Click FLIP TAIYAKI when the red heat meter enters the golden-brown zone (65%–8
 &lt;&lt;replace &quot;#grill-controls&quot;&gt;&gt;
 🔥 IT BURNED! You waited too long and the taiyaki turned into charcoal! (-15 Stamina)&lt;br&gt;&lt;br&gt;
 &lt;&lt;set $stamina -= 15&gt;&gt;
+&lt;&lt;if $stamina &lt;= 0&gt;&gt;
+[[Collapse from exhaustion...-&gt;Game Over]]
+&lt;&lt;else&gt;&gt;
 [[Climb the rooftop stairs anyway-&gt;Ending - Sunrise Walker]]
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;/replace&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;run $(&quot;#grill-bar&quot;).css(&quot;width&quot;, $grillHeat + &quot;%&quot;)&gt;&gt;
@@ -788,11 +824,19 @@ Click FLIP TAIYAKI when the red heat meter enters the golden-brown zone (65%–8
 &lt;&lt;elseif $grillHeat &lt; 65&gt;&gt;
 🫠 RAW BATTER! You flipped it too early—gooey dough everywhere! (-10 Stamina)&lt;br&gt;&lt;br&gt;
 &lt;&lt;set $stamina -= 10&gt;&gt;
+&lt;&lt;if $stamina &lt;= 0&gt;&gt;
+[[Collapse from exhaustion...-&gt;Game Over]]
+&lt;&lt;else&gt;&gt;
 [[Climb the rooftop stairs anyway-&gt;Ending - Sunrise Walker]]
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;else&gt;&gt;
 🔥 CHARCOAL BRIQUETTE! It burned black! You apologize and sprint away (-15 Stamina).&lt;br&gt;&lt;br&gt;
 &lt;&lt;set $stamina -= 15&gt;&gt;
+&lt;&lt;if $stamina &lt;= 0&gt;&gt;
+[[Collapse from exhaustion...-&gt;Game Over]]
+&lt;&lt;else&gt;&gt;
 [[Climb the rooftop stairs anyway-&gt;Ending - Sunrise Walker]]
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/replace&gt;&gt;
 &lt;&lt;/button&gt;&gt;
